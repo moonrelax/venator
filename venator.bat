@@ -71,10 +71,11 @@ set "B="
 for %%P in (
   "%DIR%\..\Venator 4.0\Venator\venator.exe"
   "%DIR%\browser\venator.exe"
+  "%DIR%\firefox\firefox.exe"
   "%ProgramFiles%\LibreWolf\librewolf.exe"
   "%ProgramFiles%\Mozilla Firefox\firefox.exe"
   "%ProgramFiles(x86)%\Mozilla Firefox\firefox.exe"
   "%LocalAppData%\Mozilla Firefox\firefox.exe"
 ) do if not defined B if exist %%P set "B=%%~P"
-if not defined B (echo Installez LibreWolf ou Firefox. & pause & exit /b 1)
+if not defined B (echo Firefox introuvable : lancez install.bat & pause & exit /b 1)
 start "" "%B%" -no-remote -profile "%PROFILE%"
