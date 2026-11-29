@@ -1,0 +1,47 @@
+{
+  "manifest_version": 2,
+  "name": "Venator Musique",
+  "version": "1.0",
+  "description": "Lecteur musique sans pub via InnerTube (YouTube Music).",
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "musique@venator"
+    }
+  },
+  "icons": {
+    "48": "icon.svg",
+    "96": "icon.svg"
+  },
+  "permissions": [
+    "storage",
+    "webRequest",
+    "webRequestBlocking",
+    "https://music.youtube.com/*",
+    "https://www.youtube.com/*",
+    "https://youtubei.googleapis.com/*",
+    "https://*.googlevideo.com/*",
+    "https://open.spotify.com/*",
+    "tabs"
+  ],
+  "background": {
+    "page": "background.html"
+  },
+  "browser_action": {
+    "default_title": "Musique",
+    "default_icon": "icon.svg"
+  },
+  "commands": {
+    "toggle": {
+      "suggested_key": {
+        "default": "Alt+Shift+P"
+      },
+      "description": "Lecture / pause"
+    },
+    "next": {
+      "suggested_key": {
+        "default": "Alt+Shift+N"
+      },
+      "description": "Morceau suivant"
+    }
+  }
+}

@@ -1,0 +1,155 @@
+/* Venator 5 — interface sombre et épurée */
+:root {
+  --v-bg: #0e1116;
+  --v-bar: #151a21;
+  --v-field: #1d232c;
+  --v-text: #d7dde5;
+  --v-accent: #3ddc97;
+  --toolbar-bgcolor: var(--v-bar) !important;
+  --toolbar-color: var(--v-text) !important;
+  --toolbar-field-background-color: var(--v-field) !important;
+  --toolbar-field-focus-background-color: var(--v-field) !important;
+  --toolbar-field-color: var(--v-text) !important;
+  --toolbar-field-focus-border-color: var(--v-accent) !important;
+  --tab-selected-bgcolor: var(--v-field) !important;
+  --lwt-accent-color: var(--v-bg) !important;
+  --focus-outline-color: var(--v-accent) !important;
+  --tab-border-radius: 6px !important;
+}
+
+#navigator-toolbox { background: var(--v-bg) !important; border: none !important; }
+.tab-background[selected] { box-shadow: inset 0 -2px 0 var(--v-accent) !important; }
+.tabbrowser-tab { font-size: 12px; }
+
+/* Barre d'adresse sobre */
+#urlbar-background { border-radius: 8px !important; border: 1px solid transparent !important; }
+#urlbar[focused] #urlbar-background { border-color: var(--v-accent) !important; }
+
+/* Moins de bruit */
+#pageActionButton, #tracking-protection-icon-container,
+#identity-permission-box, .titlebar-spacer[type="pre-tabs"],
+#firefox-view-button, #alltabs-button { display: none !important; }
+
+/* Extensions regroupées dans le menu puzzle, pas de surcharge visuelle */
+#unified-extensions-button { fill: var(--v-accent) !important; }
+
+/* ===== Retrait des éléments Mozilla ===== */
+#fxa-toolbar-menu-button, #appMenu-fxa-status2, #appMenu-fxa-separator,
+#appMenu-passwords-button, #appMenu-more-button2 ~ toolbarseparator:empty,
+#PanelUI-fxa, #appMenu-whatsnew-button, #appMenu-help-button2 ~ #appMenu-feedback-button,
+#sidebar-button, #save-to-pocket-button, #pocket-button, #reader-mode-button,
+#translations-button, #shopping-sidebar-button, #review-checker-button,
+#firefox-view-button, #tabbrowser-tabs .tab-content[pinned] ~ .tab-icon-overlay,
+#appMenu-profiles-button, #appMenu-report-broken-site-button,
+#menu_openFirefoxView, #sync-setup, #sync-tabs-menuitem, #sync-button,
+#context-ask-chat, #genai-chatbot-button, #sidebar-main,
+#contentAreaContextMenu #context-sendimage, #context-sendvideo, #context-sendaudio,
+#context-sep-sendlinktodevice, #context-sendlinktodevice, #context-sendpagetodevice,
+#context_sendTabToDevice, #context-translate-selection, #context-sep-translate,
+#identity-popup-more-info-footer, #protections-popup-footer,
+#PanelUI-menu-button + #notification-popup .popup-notification-learnmore-link,
+.urlbarView-row[type="tip"], .urlbarView-row[type="dynamic"] { display: none !important; }
+
+/* Logo Venator à la place du logo Firefox */
+.tab-icon-image[src^="chrome://branding/"] { content: url("venator.png") !important; }
+#identity-box.chromeUI #identity-icon { list-style-image: url("venator.png") !important; fill: none !important; }
+#identity-box.chromeUI #identity-icon-label { display: none !important; }
+
+/* ===== Minimaliste ===== */
+:root { --tab-min-height: 30px !important; --toolbarbutton-border-radius: 6px !important; }
+#nav-bar { padding-block: 2px !important; box-shadow: none !important; border: none !important; }
+#TabsToolbar { padding-inline-start: 4px !important; }
+.tab-background { margin-block: 3px !important; }
+.tabbrowser-tab:not([selected], :hover) .tab-close-button,
+.tabbrowser-tab .tab-secondary-label,
+.titlebar-spacer,
+#back-button[disabled], #forward-button[disabled],
+#stop-reload-button, #home-button, #library-button, #downloads-button:not([attention]),
+#urlbar-zoom-button, #star-button-box, #picture-in-picture-button,
+#urlbar-go-button, #searchbar, #search-container,
+#nav-bar-overflow-button, #urlbar .search-one-offs,
+#tracking-protection-icon-container, #notification-popup-box:not([open]),
+#context-navigation, #context-sep-navigation, #context-savepage, #context-pocket,
+#context-selectall + menuseparator, #context-viewsource, #context-inspect-a11y,
+#context-take-screenshot, #context-bookmarkpage, #context-sep-screenshots,
+#PersonalToolbar #import-button, #PlacesToolbarDropIndicatorHolder,
+.toolbarbutton-1 > .toolbarbutton-badge-stack > .toolbarbutton-badge:empty { display: none !important; }
+/* Barre d'adresse centrée et plus étroite */
+#urlbar-container { max-width: 720px !important; margin-inline: auto !important; }
+#urlbar:not([focused]) #urlbar-background { background: transparent !important; }
+#urlbar:not([focused]):hover #urlbar-background { background: var(--v-field) !important; }
+/* Barre de favoris discrète */
+#PersonalToolbar { padding-block: 0 !important; font-size: 12px; }
+/* Menus plus sobres */
+menupopup, panel { --panel-border-radius: 8px !important; --arrowpanel-border-radius: 8px !important; }
+
+/* ===== Barre de navigation propre ===== */
+#navigator-toolbox, #nav-bar, #TabsToolbar, #PersonalToolbar, #titlebar {
+  background: var(--v-bg) !important; background-image: none !important;
+  border: none !important; box-shadow: none !important; }
+#nav-bar { border-bottom: 1px solid #1f262f !important; }
+#urlbar-container { --urlbar-container-height: 34px !important; }
+#urlbar { --urlbar-height: 30px !important; --urlbar-toolbar-height: 34px !important; }
+#urlbar-background {
+  background: var(--v-field) !important; border: 1px solid #262e38 !important;
+  border-radius: 999px !important; box-shadow: none !important; outline: none !important; }
+#urlbar:not([focused]) #urlbar-background { background: var(--v-bar) !important; }
+#urlbar[focused] #urlbar-background, #urlbar[open] #urlbar-background {
+  border-color: var(--v-accent) !important; background: var(--v-field) !important; }
+#urlbar-input-container { padding-inline: 10px !important; }
+#urlbar-input { color: var(--v-text) !important; font-size: 13px !important; text-align: center !important; }
+#urlbar[focused] #urlbar-input { text-align: start !important; }
+#urlbar .urlbarView { margin-inline: 0 !important; width: 100% !important; }
+#urlbar[open] > #urlbar-background { border-radius: 14px !important; }
+#identity-box #identity-icon-box, #identity-box #identity-icon { fill: #7d8896 !important; background: none !important; }
+#page-action-buttons > :not(#urlbar-searchmode-switcher) { opacity: .5; }
+#page-action-buttons > :hover { opacity: 1; }
+.toolbarbutton-1 { fill: #7d8896 !important; }
+.toolbarbutton-1:hover { fill: var(--v-text) !important; }
+
+/* ===== Police Inter (fournie dans chrome/fonts) ===== */
+@font-face { font-family: "Venator Inter"; src: url("fonts/inter-400.woff2") format("woff2"); font-weight: 400; }
+@font-face { font-family: "Venator Inter"; src: url("fonts/inter-500.woff2") format("woff2"); font-weight: 500; }
+#navigator-toolbox, #navigator-toolbox *, menupopup, panel { font-family: "Venator Inter", "Noto Sans", sans-serif !important; }
+
+/* ===== Barre des favoris ===== */
+#PersonalToolbar { padding: 3px 10px 5px !important; min-height: 0 !important; }
+#PersonalToolbar toolbarseparator { opacity: .25; margin-inline: 6px !important; }
+#PersonalToolbar .bookmark-item {
+  font-size: 12px !important; font-weight: 500 !important; color: #9aa4b0 !important;
+  padding: 3px 9px !important; margin-inline: 1px !important; border-radius: 999px !important;
+  background: transparent !important; transition: background .15s, color .15s; }
+#PersonalToolbar .bookmark-item:hover, #PersonalToolbar .bookmark-item[open] {
+  background: var(--v-field) !important; color: var(--v-text) !important; }
+#PersonalToolbar .bookmark-item > .toolbarbutton-icon { width: 14px !important; height: 14px !important; margin-inline-end: 6px !important; }
+#PersonalToolbar .bookmark-item:not([container]) > .toolbarbutton-text { display: none; }   /* favoris simples : icône seule */
+#PersonalToolbar .bookmark-item:not([container]) > .toolbarbutton-icon { margin: 0 !important; }
+#PersonalToolbar .bookmark-item[container] > .toolbarbutton-icon { list-style-image: url("icons/folder.svg") !important; }
+#PersonalToolbar .bookmark-item[container][label="Tools"] > .toolbarbutton-icon { list-style-image: url("icons/tools.svg") !important; }
+#PersonalToolbar .bookmark-item[container][label="Maltego"] > .toolbarbutton-icon { list-style-image: url("icons/maltego.svg") !important; }
+#PersonalToolbar .bookmark-item[container][label="Mass Media"] > .toolbarbutton-icon { list-style-image: url("icons/media.svg") !important; }
+#PersonalToolbar .bookmark-item[container][label="Counterintelligence"] > .toolbarbutton-icon { list-style-image: url("icons/counter.svg") !important; }
+#PersonalToolbar .bookmark-item[container][label="Social Networks"] > .toolbarbutton-icon { list-style-image: url("icons/social.svg") !important; }
+#PersonalToolbar .bookmark-item[container][label="Phone"] > .toolbarbutton-icon { list-style-image: url("icons/phone.svg") !important; }
+#PersonalToolbar .bookmark-item[container][label="Account"] > .toolbarbutton-icon { list-style-image: url("icons/account.svg") !important; }
+#PersonalToolbar .bookmark-item[container][label="Username"] > .toolbarbutton-icon { list-style-image: url("icons/username.svg") !important; }
+#PersonalToolbar .bookmark-item[container][label="Mail"] > .toolbarbutton-icon { list-style-image: url("icons/mail.svg") !important; }
+#PersonalToolbar .bookmark-item[container][label="Photo"] > .toolbarbutton-icon { list-style-image: url("icons/photo.svg") !important; }
+#PersonalToolbar .bookmark-item[container][label="Geolocation"] > .toolbarbutton-icon { list-style-image: url("icons/geo.svg") !important; }
+#PersonalToolbar .bookmark-item[container][label="Crpyto"] > .toolbarbutton-icon { list-style-image: url("icons/crypto.svg") !important; }
+#PersonalToolbar .bookmark-item[container][label="Crypto"] > .toolbarbutton-icon { list-style-image: url("icons/crypto.svg") !important; }
+#PersonalToolbar .bookmark-item[container][label="IP/Domain"] > .toolbarbutton-icon { list-style-image: url("icons/ipdomain.svg") !important; }
+#PersonalToolbar .bookmark-item[container][label="Forensics"] > .toolbarbutton-icon { list-style-image: url("icons/forensics.svg") !important; }
+
+/* ===== Boutons de fenêtre style Breeze/CachyOS (Linux + Windows) ===== */
+.titlebar-buttonbox { appearance: none !important; gap: 4px; padding-inline: 6px !important; align-items: center !important; }
+.titlebar-button { appearance: none !important; background: transparent !important; padding: 5px !important;
+  border-radius: 999px !important; margin: 0 !important; width: auto !important; min-width: 0 !important; }
+.titlebar-button > .toolbarbutton-icon { width: 16px !important; height: 16px !important; appearance: none !important;
+  -moz-context-properties: none !important; stroke: none !important; }
+.titlebar-min     > .toolbarbutton-icon { list-style-image: url("icons/win-min.svg") !important; }
+.titlebar-max     > .toolbarbutton-icon { list-style-image: url("icons/win-max.svg") !important; }
+.titlebar-restore > .toolbarbutton-icon { list-style-image: url("icons/win-restore.svg") !important; }
+.titlebar-close   > .toolbarbutton-icon { list-style-image: url("icons/win-close.svg") !important; }
+.titlebar-button:hover { background: #ffffff1a !important; }
+.titlebar-close:hover { background: #e5484d !important; }

@@ -1,0 +1,245 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nouvel onglet</title>
+<style>
+  :root { --bg:#1c1b22; --card:#15181dcc; --field:#1d232c; --line:#2a323d; --text:#d7dde5; --muted:#7d8896; --accent:#3ddc97; --dim:.35; }
+  * { box-sizing:border-box; }
+  html, body { height:100%; }
+  body { margin:0; background:#000; color:var(--text); font:14px/1.5 Inter, system-ui, sans-serif; }
+  body::before { content:""; position:fixed; inset:0; background:#000; opacity:var(--dim); pointer-events:none; }
+  body:not(.has-bg)::before { display:none; }
+  main { position:relative; max-width:1100px; margin:0 auto; padding:10vh 20px 40px; }
+  select, input, textarea, button { font:inherit; color:var(--text); background:var(--field); border:1px solid var(--line); border-radius:8px; padding:8px 10px; }
+  input:focus, select:focus, textarea:focus { outline:none; border-color:var(--accent); }
+  button { cursor:pointer; }
+  a { color:var(--text); text-decoration:none; }
+  a:hover { color:var(--accent); }
+
+  #widgets { display:grid; grid-template-columns:repeat(auto-fill,minmax(240px,1fr)); gap:12px; }
+  .w { background:var(--card); backdrop-filter:blur(12px); border:1px solid #ffffff0d; border-radius:12px; padding:12px 14px; position:relative; }
+  .w.s2 { grid-column:span 2; } .w.s3 { grid-column:span 3; } .w.s4 { grid-column:1/-1; }
+  .w.s2 .log, .w.s3 .log, .w.s4 .log { max-height:420px; } .w.s3 textarea, .w.s4 textarea { min-height:200px; }
+  .w .sz { position:absolute; top:6px; right:30px; background:none; border:none; color:var(--muted); padding:2px 6px; opacity:0; }
+  .w:hover .sz { opacity:1; } .w .sz:hover { color:var(--accent); }
+  @media (max-width:700px) { .w.s2, .w.s3, .w.s4 { grid-column:1/-1; } }
+  .w h2 { font-size:11px; font-weight:500; text-transform:uppercase; letter-spacing:.12em; color:var(--accent); margin:0 0 8px; padding-right:22px; }
+  .w a { display:block; padding:2px 0; }
+  .w .x { position:absolute; top:6px; right:6px; background:none; border:none; color:var(--muted); padding:2px 6px; opacity:0; }
+  .w:hover .x { opacity:1; }
+  .w .x:hover { color:#ff6b6b; }
+  .w textarea { width:100%; min-height:90px; resize:vertical; }
+  .clock { font-size:28px; font-variant-numeric:tabular-nums; }
+
+  /* IA */
+  .log { max-height:260px; overflow:auto; display:flex; flex-direction:column; gap:6px; margin-bottom:8px; }
+  .msg { padding:6px 9px; border-radius:8px; white-space:pre-wrap; word-break:break-word; }
+  .msg.u { background:#3ddc9722; align-self:flex-end; }
+  .msg.a { background:var(--field); }
+  .msg.err { color:#ff6b6b; }
+  .ask { display:flex; gap:6px; }
+  .ask input { flex:1; min-width:0; }
+  .ask button { background:var(--accent); color:#06120c; border:none; font-weight:600; }
+
+  #gear { position:fixed; bottom:16px; right:16px; width:36px; height:36px; padding:0; border-radius:50%; background:var(--card); border:1px solid var(--line); color:var(--muted); font-size:17px; }
+  #gear:hover { color:var(--accent); border-color:var(--accent); }
+  #panel { position:fixed; bottom:62px; right:16px; width:min(360px, calc(100vw - 32px)); max-height:calc(100vh - 90px); overflow:auto;
+           background:#15181d; border:1px solid var(--line); border-radius:12px; padding:4px 14px 14px; box-shadow:0 10px 40px #0009; }
+  #panel h3 { font-size:11px; font-weight:500; text-transform:uppercase; letter-spacing:.12em; color:var(--accent); margin:14px 0 8px; }
+  #panel p { color:var(--muted); font-size:12px; margin:4px 0; }
+  .btns { display:flex; flex-wrap:wrap; gap:6px; }
+  .btns button, .btns a { background:var(--field); border:none; border-radius:7px; padding:5px 9px; font-size:12px; }
+  .btns button:hover, .btns a:hover { outline:1px solid var(--accent); }
+  .row { display:grid; gap:6px; margin-top:6px; }
+  .row input, .row select, .row textarea { font-size:12px; min-width:0; }
+  label.inl { display:flex; align-items:center; gap:8px; font-size:12px; color:var(--muted); }
+</style>
+</head>
+<body>
+<main><div id="widgets"></div></main>
+
+<button id="gear" title="Paramètres">⚙</button>
+<div id="panel" hidden>
+  <h3>Ajouter un widget</h3>
+  <div class="btns" id="presets"></div>
+
+  <details>
+    <summary style="cursor:pointer;color:var(--muted);font-size:12px;margin-top:10px">Assistant IA (clé API)…</summary>
+    <form id="aiform" class="row">
+      <select id="aiprov"></select>
+      <input id="aikey" type="password" placeholder="Clé API (stockée uniquement sur ce PC)" autocomplete="off">
+      <input id="aimodel" placeholder="Modèle">
+      <input id="aiurl" placeholder="URL (Ollama / compatible OpenAI)" hidden>
+      <button class="btns" style="background:var(--accent);color:#06120c;border:none;font-weight:600">Ajouter l'IA</button>
+    </form>
+  </details>
+
+  <details>
+    <summary style="cursor:pointer;color:var(--muted);font-size:12px;margin-top:10px">Liens personnalisés…</summary>
+    <form id="custom" class="row">
+      <input id="ctitle" placeholder="Titre" required>
+      <textarea id="clinks" rows="4" placeholder="Une ligne par lien :&#10;Nom | https://exemple.com"></textarea>
+      <button>Ajouter</button>
+    </form>
+  </details>
+
+  <h3>Sécurité</h3>
+  <div class="btns">
+    <a href="https://check.torproject.org">Mon IP / Tor ?</a>
+    <a href="https://browserleaks.com/webrtc">Test de fuites</a>
+    <a href="https://coveryourtracks.eff.org">Empreinte</a>
+  </div>
+
+  <h3>Page</h3>
+  <div class="btns"><button id="reset">Tout réinitialiser</button></div>
+</div>
+
+<script>
+  const $ = id => document.getElementById(id);
+  const get = (k, d) => { try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch { return d; } };
+  const put = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); return true; } catch { return false; } };
+
+  /* ---------- Paramètres ---------- */
+  $('gear').onclick = () => $('panel').hidden = !$('panel').hidden;
+  document.addEventListener('click', ev => {
+    if (!$('panel').hidden && !$('panel').contains(ev.target) && ev.target !== $('gear')) $('panel').hidden = true;
+  });
+
+
+  /* ---------- Fournisseurs IA ---------- */
+  // Format "openai" = API compatible OpenAI (/chat/completions).
+  const AI = {
+    openai:     { label:'OpenAI',     url:'https://api.openai.com/v1',       model:'gpt-4o-mini' },
+    anthropic:  { label:'Claude (Anthropic)', url:'https://api.anthropic.com/v1', model:'claude-sonnet-5-5' },
+    mistral:    { label:'Mistral',    url:'https://api.mistral.ai/v1',       model:'mistral-small-latest' },
+    groq:       { label:'Groq',       url:'https://api.groq.com/openai/v1',  model:'llama-3.3-70b-versatile' },
+    openrouter: { label:'OpenRouter', url:'https://openrouter.ai/api/v1',    model:'openai/gpt-4o-mini' },
+    deepseek:   { label:'DeepSeek',   url:'https://api.deepseek.com/v1',     model:'deepseek-chat' },
+    ollama:     { label:'Ollama (local)', url:'http://localhost:11434/v1',   model:'llama3.2', nokey:true },
+    custom:     { label:'Autre (compatible OpenAI)', url:'', model:'' },
+  };
+  for (const [id, p] of Object.entries(AI)) $('aiprov').add(new Option(p.label, id));
+  const syncAi = () => {
+    const p = AI[$('aiprov').value];
+    $('aimodel').value = p.model; $('aiurl').value = p.url;
+    $('aiurl').hidden = !['ollama','custom'].includes($('aiprov').value);
+    $('aikey').required = !p.nokey;
+  };
+  $('aiprov').onchange = syncAi; syncAi();
+
+  async function askAI(w, history) {
+    const p = AI[w.prov];
+    if (w.prov === 'anthropic') {
+      const r = await fetch(`${p.url}/messages`, { method:'POST', headers:{
+        'content-type':'application/json', 'x-api-key':w.key, 'anthropic-version':'2023-06-01',
+        'anthropic-dangerous-direct-browser-access':'true' },
+        body: JSON.stringify({ model:w.model, max_tokens:1024, messages:history }) });
+      const j = await r.json(); if (!r.ok) throw new Error(j.error?.message || r.status);
+      return j.content.map(c => c.text || '').join('');
+    }
+    const h = { 'content-type':'application/json' }; if (w.key) h.authorization = `Bearer ${w.key}`;
+    const r = await fetch(`${w.url.replace(/\/$/, '')}/chat/completions`, { method:'POST', headers:h,
+      body: JSON.stringify({ model:w.model, messages:history }) });
+    const j = await r.json(); if (!r.ok) throw new Error(j.error?.message || r.status);
+    return j.choices[0].message.content;
+  }
+
+  $('aiform').addEventListener('submit', ev => {
+    ev.preventDefault();
+    const prov = $('aiprov').value;
+    add({ title:AI[prov].label, type:'ai', prov, key:$('aikey').value.trim(),
+          model:$('aimodel').value.trim(), url:$('aiurl').value.trim() || AI[prov].url });
+    $('aikey').value = '';
+  });
+
+  /* ---------- Widgets ---------- */
+  const PRESETS = {
+    moteurs:   { label:'Moteurs', type:'links', links:[['Brave Search','https://search.brave.com'],['SearXNG','https://searx.tiekoetter.com'],['DuckDuckGo','https://duckduckgo.com'],['Yandex','https://yandex.com']] },
+    personnes: { label:'Personnes', type:'links', links:[['WhatsMyName','https://whatsmyname.app'],['Instant Username','https://instantusername.com'],['Have I Been Pwned','https://haveibeenpwned.com'],['Epieos','https://epieos.com']] },
+    domaines:  { label:'Domaines & IP', type:'links', links:[['Shodan','https://www.shodan.io'],['crt.sh','https://crt.sh'],['DNSDumpster','https://dnsdumpster.com'],['VirusTotal','https://www.virustotal.com']] },
+    images:    { label:'Images & géo', type:'links', links:[['TinEye','https://tineye.com'],['Yandex Images','https://yandex.com/images'],['OpenStreetMap','https://www.openstreetmap.org'],['SunCalc','https://www.suncalc.org']] },
+    archives:  { label:'Archives', type:'links', links:[['Wayback Machine','https://web.archive.org'],['archive.today','https://archive.ph']] },
+    notes:     { label:'Notes', type:'notes' },
+    horloge:   { label:'Horloge UTC', type:'clock' },
+  };
+
+  let widgets = get('venator.widgets', null) ?? ['horloge','moteurs','personnes','domaines','images','notes']
+    .map(k => ({ title:PRESETS[k].label, type:PRESETS[k].type, links:PRESETS[k].links }));
+  const save = () => put('venator.widgets', widgets);
+
+  const RENDER = {
+    links: (el, w) => w.links.forEach(([name, url]) => {
+      const a = document.createElement('a'); a.href = url; a.textContent = name; el.append(a);
+    }),
+    notes: (el, w) => {
+      const t = document.createElement('textarea'); t.value = w.text || ''; t.placeholder = 'Pistes, pseudos, liens…';
+      t.oninput = () => { w.text = t.value; save(); };
+      el.append(t);
+    },
+    clock: el => {
+      const d = document.createElement('div'); d.className = 'clock'; el.append(d);
+      const tick = () => d.textContent = new Date().toISOString().slice(11, 19);
+      tick(); setInterval(tick, 1000);
+    },
+    ai: (el, w) => {
+      el.querySelector('h2').textContent = `${w.title} · ${w.model}`;
+      const log = document.createElement('div'); log.className = 'log';
+      const f = document.createElement('form'); f.className = 'ask';
+      f.innerHTML = '<input placeholder="Demander…" autocomplete="off"><button>➤</button>';
+      const history = [];
+      const bubble = (cls, txt) => { const m = document.createElement('div'); m.className = 'msg ' + cls; m.textContent = txt; log.append(m); log.scrollTop = 1e9; return m; };
+      f.onsubmit = async ev => {
+        ev.preventDefault();
+        const q = f[0].value.trim(); if (!q) return; f[0].value = '';
+        bubble('u', q); history.push({ role:'user', content:q });
+        const m = bubble('a', '…');
+        try { const a = await askAI(w, history); m.textContent = a; history.push({ role:'assistant', content:a }); }
+        catch (e) { m.textContent = 'Erreur : ' + e.message; m.classList.add('err'); history.pop(); }
+      };
+      el.append(log, f);
+    },
+  };
+
+  function render() {
+    const box = $('widgets'); box.replaceChildren();
+    if (!widgets.length) box.innerHTML = '<p style="grid-column:1/-1;text-align:center;color:var(--muted)">Cliquez sur ⚙ en bas à droite pour ajouter des widgets ou une IA.</p>';
+    widgets.forEach((w, i) => {
+      const el = document.createElement('section'); el.className = 'w';
+      const h = document.createElement('h2'); h.textContent = w.title; el.append(h);
+      const x = document.createElement('button'); x.className = 'x'; x.textContent = '✕'; x.title = 'Retirer';
+      x.onclick = () => { widgets.splice(i, 1); save(); render(); };
+      const sz = document.createElement('button'); sz.className = 'sz'; sz.textContent = '⤢'; sz.title = 'Agrandir / réduire';
+      sz.onclick = () => { w.size = (w.size || (w.type === 'ai' ? 2 : 1)) % 4 + 1; save(); render(); };
+      el.classList.add('s' + (w.size || (w.type === 'ai' ? 2 : 1)));
+      el.append(x, sz);
+      (RENDER[w.type] || (() => {}))(el, w);
+      box.append(el);
+    });
+  }
+  function add(w) { widgets.push(w); save(); render(); }
+
+  for (const p of Object.values(PRESETS)) {
+    const b = document.createElement('button'); b.textContent = '+ ' + p.label;
+    b.onclick = () => add({ title:p.label, type:p.type, links:p.links });
+    $('presets').append(b);
+  }
+
+  $('custom').addEventListener('submit', ev => {
+    ev.preventDefault();
+    const links = $('clinks').value.split('\n').map(l => l.split('|').map(s => s.trim()))
+      .filter(([n, u]) => n && u && /^https?:\/\//.test(u));
+    add({ title:$('ctitle').value.trim(), type:'links', links });
+    $('custom').reset();
+  });
+
+  $('reset').onclick = () => {
+    if (!confirm('Supprimer tous les widgets et clés IA ?')) return;
+    widgets = []; save(); render();
+  };
+
+  render();
+</script>
+</body>
+</html>

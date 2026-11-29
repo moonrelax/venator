@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Musique</title>
+<link rel="icon" href="icon.svg">
+<link rel="stylesheet" href="player.css">
+</head>
+<body>
+<aside>
+  <div class="brand"><img src="icon.svg" alt=""> Musique</div>
+  <nav>
+    <button data-v="search" class="on">🔍 Recherche</button>
+    <button data-v="queue">☰ File d'attente</button>
+    <button data-v="import">⇩ Importer Spotify</button>
+  </nav>
+  <div class="sect">Playlists <button id="newPl" title="Nouvelle playlist">+</button></div>
+  <ul id="pls"></ul>
+</aside>
+
+<main id="main"></main>
+
+<footer>
+  <div class="np"><img id="art" alt=""><div><div class="t" id="title">Rien en lecture</div><div class="a" id="artist"></div></div></div>
+  <div class="center">
+    <div class="ctl">
+      <button id="shuf" title="Aléatoire">🔀</button>
+      <button id="prev" title="Précédent">⏮</button>
+      <button id="pp" title="Lecture/pause">▶</button>
+      <button id="next" title="Suivant">⏭</button>
+      <button id="rep" title="Répéter">🔁</button>
+    </div>
+    <div class="bar"><span id="t0">0:00</span><input type="range" id="seek" min="0" max="1" value="0"><span id="t1">0:00</span></div>
+  </div>
+  <div class="right"><span>🔊</span><input type="range" id="vol" min="0" max="1" step="0.01"></div>
+</footer>
+<div id="toast" hidden></div>
+<script src="player.js"></script>
+</body>
+</html>

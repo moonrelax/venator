@@ -1,0 +1,7 @@
+# binaire Firefox téléchargé localement (seul venator.cfg compte, copie de newtab/)
+firefox/
+# profils générés au lancement
+profile/
+profile-proxy/
+*.log
+.parentlock

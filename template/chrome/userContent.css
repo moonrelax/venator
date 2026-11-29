@@ -1,0 +1,9 @@
+/* Venator — pages internes épurées */
+@-moz-document url-prefix("about:preferences") {
+  #category-sync, #category-more-from-mozilla, #moreFromMozillaCategory,
+  [data-category="paneSync"], #dataCollectionGroup, #firefoxMonitorGroup,
+  .mozilla-vpn-promo, #mozilla-vpn-promo, #moreFromMozillaGroup, #searchSuggestionsGroup { display:none !important; }
+}
+@-moz-document url-prefix("about:addons") {
+  #recommended-addons, .discopane, #categories > button[name="discover"] { display:none !important; }
+}
