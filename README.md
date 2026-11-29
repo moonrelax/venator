@@ -24,7 +24,7 @@ sudo sh newtab/install.sh   # active la config Venator dans /usr/lib/firefox
 |---|---|
 | `venator` | profil normal |
 | `--proxy` | proxy SOCKS5 public aléatoire + anti-fingerprinting |
-| `--tor` | passe par Tor (Tor doit tourner sur 9050) |
+| `--tor` | passe par Tor (le paquet `tor` doit être installé, il est lancé automatiquement) |
 
 ## Extension Musique
 Lecteur sans pub qui utilise l'API InnerTube de YouTube Music (icône 🎵 dans la barre des favoris).
