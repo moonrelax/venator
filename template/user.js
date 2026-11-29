@@ -186,3 +186,38 @@ user_pref("datareporting.policy.dataSubmissionPolicyBypassNotification", true);
 user_pref("datareporting.policy.dataSubmissionPolicyAcceptedVersion", 999);
 user_pref("browser.aboutwelcome.enabled", false);
 user_pref("trailhead.firstrun.didSeeAboutWelcome", true);
+
+/* ---------- PERFORMANCE (inspiré de Betterfox « Fastfox ») ---------- */
+// Rendu : WebRender GPU, canvas accéléré, décodage vidéo matériel
+user_pref("gfx.webrender.all", true);
+user_pref("gfx.canvas.accelerated", true);
+user_pref("gfx.canvas.accelerated.cache-items", 4096);
+user_pref("gfx.canvas.accelerated.cache-size", 512);
+user_pref("gfx.content.skia-font-cache-size", 20);
+user_pref("media.hardware-video-decoding.enabled", true);
+user_pref("media.ffmpeg.vaapi.enabled", true);
+// Affichage plus tôt de la page pendant le chargement
+user_pref("content.notify.interval", 100000);
+// Cache : disque + mémoire plus grands, images décodées par gros blocs
+user_pref("browser.cache.disk.enable", true);
+user_pref("browser.cache.memory.capacity", 131072);
+user_pref("browser.cache.memory.max_entry_size", 20480);
+user_pref("media.memory_cache_max_size", 65536);
+user_pref("media.cache_readahead_limit", 7200);
+user_pref("media.cache_resume_threshold", 3600);
+user_pref("image.mem.decode_bytes_at_a_time", 32768);
+// Réseau : plus de connexions parallèles, cache DNS plus long
+user_pref("network.http.max-connections", 1800);
+user_pref("network.http.max-persistent-connections-per-server", 10);
+user_pref("network.http.max-urgent-start-excessive-connections-per-host", 5);
+user_pref("network.http.pacing.requests.enabled", false);
+user_pref("network.dnsCacheEntries", 10000);
+user_pref("network.dnsCacheExpiration", 3600);
+user_pref("network.ssl_tokens_cache_capacity", 10240);
+// Mémoire : décharge les onglets inactifs si la RAM manque, sauvegarde de session moins fréquente
+user_pref("browser.tabs.unloadOnLowMemory", true);
+user_pref("browser.low_commit_space_threshold_percent", 20);
+user_pref("browser.sessionstore.interval", 60000);
+user_pref("browser.sessionhistory.max_total_viewers", 4);
+// Démarrage : pas de vérification de mises à jour des extensions en arrière-plan
+user_pref("extensions.update.enabled", false);
