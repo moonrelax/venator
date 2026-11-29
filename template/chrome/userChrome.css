@@ -145,11 +145,14 @@ menupopup, panel { --panel-border-radius: 8px !important; --arrowpanel-border-ra
 .titlebar-buttonbox { appearance: none !important; gap: 4px; padding-inline: 6px !important; align-items: center !important; }
 .titlebar-button { appearance: none !important; background: transparent !important; padding: 5px !important;
   border-radius: 999px !important; margin: 0 !important; width: auto !important; min-width: 0 !important; }
-.titlebar-button > .toolbarbutton-icon { width: 16px !important; height: 16px !important; appearance: none !important;
-  -moz-context-properties: none !important; stroke: none !important; }
-.titlebar-min     > .toolbarbutton-icon { list-style-image: url("icons/win-min.svg") !important; }
-.titlebar-max     > .toolbarbutton-icon { list-style-image: url("icons/win-max.svg") !important; }
-.titlebar-restore > .toolbarbutton-icon { list-style-image: url("icons/win-restore.svg") !important; }
-.titlebar-close   > .toolbarbutton-icon { list-style-image: url("icons/win-close.svg") !important; }
+/* icône native masquée, SVG dessiné en fond : identique sous Windows et Linux */
+.titlebar-button { min-height: 26px !important; }
+.titlebar-button > .toolbarbutton-icon { appearance: none !important; list-style-image: none !important;
+  width: 16px !important; height: 16px !important; padding: 0 !important; opacity: 1 !important;
+  background: center / 16px 16px no-repeat !important; fill: none !important; }
+.titlebar-min     > .toolbarbutton-icon { background-image: url("icons/win-min.svg") !important; }
+.titlebar-max     > .toolbarbutton-icon { background-image: url("icons/win-max.svg") !important; }
+.titlebar-restore > .toolbarbutton-icon { background-image: url("icons/win-restore.svg") !important; }
+.titlebar-close   > .toolbarbutton-icon { background-image: url("icons/win-close.svg") !important; }
 .titlebar-button:hover { background: #ffffff1a !important; }
 .titlebar-close:hover { background: #e5484d !important; }

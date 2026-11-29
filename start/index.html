@@ -93,7 +93,8 @@
   </div>
 
   <h3>Page</h3>
-  <div class="btns"><button id="reset">Tout réinitialiser</button></div>
+  <div class="btns"><button id="export">Exporter (.json)</button><button id="import">Importer (.json)</button><button id="reset">Tout réinitialiser</button></div>
+  <input type="file" id="importfile" accept=".json,application/json" hidden>
 </div>
 
 <script>
@@ -167,7 +168,14 @@
 
   let widgets = get('venator.widgets', null) ?? ['horloge','moteurs','personnes','domaines','images','notes']
     .map(k => ({ title:PRESETS[k].label, type:PRESETS[k].type, links:PRESETS[k].links }));
-  const save = () => put('venator.widgets', widgets);
+  // Sauvegarde : localStorage + start/widgets.json (via venator.cfg, partagé entre tous les modes)
+  const save = () => {
+    put('venator.widgets', widgets);
+    dispatchEvent(new CustomEvent('venator-save', { detail: JSON.stringify(widgets, null, 2) }));
+  };
+  addEventListener('venator-data', ev => {
+    try { const w = JSON.parse(ev.detail); if (Array.isArray(w)) { widgets = w; put('venator.widgets', w); render(); } } catch {}
+  });
 
   const RENDER = {
     links: (el, w) => w.links.forEach(([name, url]) => {
@@ -239,7 +247,20 @@
     widgets = []; save(); render();
   };
 
+  $('export').onclick = () => {
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(new Blob([JSON.stringify(widgets, null, 2)], { type:'application/json' }));
+    a.download = 'venator-widgets.json'; a.click(); URL.revokeObjectURL(a.href);
+  };
+  $('import').onclick = () => $('importfile').click();
+  $('importfile').onchange = async ev => {
+    try { const w = JSON.parse(await ev.target.files[0].text()); if (!Array.isArray(w)) throw 0; widgets = w; save(); render(); }
+    catch { alert('Fichier JSON invalide.'); }
+    ev.target.value = '';
+  };
+
   render();
+  dispatchEvent(new CustomEvent('venator-load'));
 </script>
 </body>
 </html>

@@ -6,3 +6,5 @@ profile-proxy/
 *.log
 .parentlock
 tor-data/
+start/widgets.json
+start/widgets.json.tmp

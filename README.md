@@ -42,3 +42,11 @@ newtab/                    autoconfig (venator.cfg)
 start/                     page d'accueil
 music-ext/                 extension Musique
 ```
+
+## Importer ses cookies
+
+Fermez Venator, puis lancez `python import-cookies.py`. Le script trouve Firefox, LibreWolf, Waterfox, Floorp ou Zen et importe les cookies dans `profile/`. Chrome, Edge et Brave ne sont pas pris en charge, car leurs cookies sont chiffrés.
+
+## Widgets
+
+Les widgets de la page d'accueil sont enregistrés dans `start/widgets.json`, un fichier commun aux modes normal, proxy et Tor. Le menu ⚙ permet d'exporter et d'importer ce fichier.
