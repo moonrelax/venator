@@ -18,6 +18,8 @@
   a { color:var(--text); text-decoration:none; }
   a:hover { color:var(--accent); }
 
+  .tz { width:100%; margin-top:8px; background:transparent; color:var(--muted); border:1px solid #ffffff22; border-radius:6px; padding:4px; }
+  .tz option { background:#111; }
   #widgets { display:grid; grid-template-columns:repeat(auto-fill,minmax(240px,1fr)); gap:12px; }
   .w { background:var(--card); backdrop-filter:blur(12px); border:1px solid #ffffff0d; border-radius:12px; padding:12px 14px; position:relative; }
   .w.s2 { grid-column:span 2; } .w.s3 { grid-column:span 3; } .w.s4 { grid-column:1/-1; }
@@ -163,7 +165,7 @@
     images:    { label:'Images & géo', type:'links', links:[['TinEye','https://tineye.com'],['Yandex Images','https://yandex.com/images'],['OpenStreetMap','https://www.openstreetmap.org'],['SunCalc','https://www.suncalc.org']] },
     archives:  { label:'Archives', type:'links', links:[['Wayback Machine','https://web.archive.org'],['archive.today','https://archive.ph']] },
     notes:     { label:'Notes', type:'notes' },
-    horloge:   { label:'Horloge UTC', type:'clock' },
+    horloge:   { label:'Horloge', type:'clock' },
   };
 
   let widgets = get('venator.widgets', null) ?? ['horloge','moteurs','personnes','domaines','images','notes']
@@ -186,10 +188,16 @@
       t.oninput = () => { w.text = t.value; save(); };
       el.append(t);
     },
-    clock: el => {
-      const d = document.createElement('div'); d.className = 'clock'; el.append(d);
-      const tick = () => d.textContent = new Date().toISOString().slice(11, 19);
-      tick(); setInterval(tick, 1000);
+    clock: (el, w) => {
+      const d = document.createElement('div'); d.className = 'clock';
+      const sel = document.createElement('select'); sel.className = 'tz';
+      const local = Intl.DateTimeFormat().resolvedOptions().timeZone;
+      sel.add(new Option('Heure locale (' + local + ')', ''));
+      for (const z of Intl.supportedValuesOf('timeZone')) sel.add(new Option(z.replace(/_/g, ' '), z));
+      sel.value = w.tz || '';
+      const tick = () => d.textContent = new Date().toLocaleTimeString('fr-FR', w.tz ? { timeZone: w.tz } : {});
+      sel.onchange = () => { w.tz = sel.value; save(); tick(); };
+      el.append(d, sel); tick(); setInterval(tick, 1000);
     },
     ai: (el, w) => {
       el.querySelector('h2').textContent = `${w.title} · ${w.model}`;
